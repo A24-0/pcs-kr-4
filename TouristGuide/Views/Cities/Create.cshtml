@@ -1,0 +1,40 @@
+@model TouristGuide.Models.City
+@{
+    ViewData["Title"] = "Новый город";
+}
+
+<h1>Новый город</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="mt-3" style="max-width:640px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-2">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label asp-for="Region" class="form-label"></label>
+        <input asp-for="Region" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label asp-for="Population" class="form-label"></label>
+        <input asp-for="Population" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label asp-for="History" class="form-label"></label>
+        <textarea asp-for="History" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Фото города</label>
+        <input type="file" name="cityPhoto" class="form-control" accept="image/*" />
+        <div class="form-text">Необязательно. JPG, PNG, WebP, SVG до 10 МБ.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Герб</label>
+        <input type="file" name="coatOfArmsPhoto" class="form-control" accept="image/*" />
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-link">Отмена</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

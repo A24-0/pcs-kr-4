@@ -1,0 +1,46 @@
+@model IEnumerable<ProductionSystem.Models.Product>
+@{
+    ViewData["Title"] = "Продукты";
+    var cats = ViewBag.Categories as List<string> ?? new();
+    var cat = ViewBag.Category as string;
+    var q = ViewBag.Query as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h1 class="h3 mb-0">Продукты</h1>
+    <a class="btn btn-success" asp-action="Create">Новый продукт</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="category" class="form-select" onchange="this.form.submit()">
+            <option value="">Все категории</option>
+            @foreach (var c in cats)
+            {
+                <option value="@c" selected="@(c == cat ? "selected" : null)">@c</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <input name="q" value="@q" class="form-control" placeholder="Поиск по названию" />
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Найти</button></div>
+</form>
+
+<table class="table table-striped">
+    <thead><tr><th>Название</th><th>Мин/шт</th><th>Категория</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.ProductionTimePerUnit</td>
+            <td>@p.Category</td>
+            <td>
+                <a asp-action="Materials" asp-route-id="@p.Id">Состав</a> |
+                <a asp-action="Edit" asp-route-id="@p.Id">Изменить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

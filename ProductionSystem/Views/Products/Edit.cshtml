@@ -1,0 +1,16 @@
+@model ProductionSystem.Models.Product
+@{ ViewData["Title"] = "Редактирование продукта"; }
+<h1>Редактирование</h1>
+<form asp-action="Edit" method="post" class="mt-3" style="max-width:560px">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-2"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /></div>
+    <div class="mb-2"><label asp-for="Category" class="form-label"></label><input asp-for="Category" class="form-control" /></div>
+    <div class="mb-2"><label asp-for="ProductionTimePerUnit" class="form-label"></label><input asp-for="ProductionTimePerUnit" class="form-control" /></div>
+    <div class="mb-2"><label asp-for="MinimalStock" class="form-label">Мин. запас готовой продукции</label><input asp-for="MinimalStock" class="form-control" /></div>
+    <div class="mb-2"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+    <div class="mb-3"><label asp-for="Specifications" class="form-label"></label><textarea asp-for="Specifications" class="form-control" rows="2"></textarea></div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-link">Отмена</a>
+</form>
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

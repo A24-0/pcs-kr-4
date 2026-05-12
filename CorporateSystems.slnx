@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProductionSystem/ProductionSystem.csproj" />
+  <Project Path="TouristGuide/TouristGuide.csproj" />
+</Solution>

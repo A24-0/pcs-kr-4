@@ -1,0 +1,13 @@
+@model IEnumerable<ProductionSystem.Models.Material>
+@{ ViewData["Title"] = "Низкий запас"; }
+<h1>Материалы с низким запасом</h1>
+<p><a asp-action="Index">← Весь склад</a></p>
+<table class="table table-warning">
+    <thead><tr><th>Название</th><th>Остаток</th><th>Минимум</th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr><td>@m.Name</td><td>@m.Quantity.ToString("N2")</td><td>@m.MinimalStock.ToString("N2")</td></tr>
+    }
+    </tbody>
+</table>

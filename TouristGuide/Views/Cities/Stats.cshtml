@@ -1,0 +1,12 @@
+@model TouristGuide.Controllers.CityStatsVm
+@{
+    ViewData["Title"] = "Статистика";
+}
+
+<h1>Статистика базы</h1>
+<ul class="list-group my-3" style="max-width:420px">
+    <li class="list-group-item d-flex justify-content-between"><span>Городов</span><strong>@Model.Cities</strong></li>
+    <li class="list-group-item d-flex justify-content-between"><span>Достопримечательностей</span><strong>@Model.Attractions</strong></li>
+    <li class="list-group-item d-flex justify-content-between"><span>Среднее население</span><strong>@Model.AvgPopulation.ToString("N0")</strong></li>
+</ul>
+<a asp-action="Index" class="btn btn-link">Назад</a>

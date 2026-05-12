@@ -1,0 +1,68 @@
+@model IEnumerable<TouristGuide.Models.City>
+@{
+    ViewData["Title"] = "Города";
+    var q = ViewBag.Query as string;
+    var region = ViewBag.Region as string;
+    var page = (int)(ViewBag.Page ?? 1);
+    var totalPages = (int)(ViewBag.TotalPages ?? 1);
+    var regions = ViewBag.Regions as List<string> ?? new();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Города</h1>
+    <a class="btn btn-success" asp-action="Create">Добавить город</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input name="q" value="@q" class="form-control" placeholder="Поиск по названию или региону" />
+    </div>
+    <div class="col-md-3">
+        <select name="region" class="form-select">
+            <option value="">Все регионы</option>
+            @foreach (var r in regions)
+            {
+                <option value="@r" selected="@(r == region ? "selected" : null)">@r</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Найти</button>
+    </div>
+</form>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+@foreach (var c in Model)
+{
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            @if (!string.IsNullOrEmpty(c.PhotoUrl))
+            {
+                <img src="@c.PhotoUrl" class="card-img-top object-fit-cover" alt="@c.Name" style="height:180px" loading="lazy" />
+            }
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">@c.Name</h5>
+                <p class="card-text text-muted mb-1">@c.Region</p>
+                <p class="card-text">Население: @c.Population.ToString("N0")</p>
+                <div class="mt-auto">
+                    <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="@c.Id">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+@if (totalPages > 1)
+{
+    <nav class="mt-3">
+        <ul class="pagination">
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                <li class="page-item @(p == page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-q="@q" asp-route-region="@region">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

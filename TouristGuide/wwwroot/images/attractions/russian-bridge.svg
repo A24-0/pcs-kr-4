@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fc7"/><stop offset="1" stop-color="#2d4a6f"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <path stroke="#cbd5e1" stroke-width="6" fill="none" d="M40 320 Q400 80 760 320"/>
+  <line x1="200" y1="320" x2="200" y2="420" stroke="#94a3b8" stroke-width="8"/>
+  <line x1="600" y1="320" x2="600" y2="420" stroke="#94a3b8" stroke-width="8"/>
+  <text x="400" y="470" text-anchor="middle" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="26"> CAA:89 <>AB</text>
+</svg>

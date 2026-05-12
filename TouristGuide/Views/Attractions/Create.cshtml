@@ -1,0 +1,40 @@
+@model TouristGuide.Models.Attraction
+@{
+    ViewData["Title"] = "Новая достопримечательность";
+}
+
+<h1>Новая достопримечательность</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="mt-3" style="max-width:640px">
+    <input type="hidden" asp-for="CityId" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-2">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label asp-for="ShortDescription" class="form-label">Краткое описание</label>
+        <input asp-for="ShortDescription" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label asp-for="History" class="form-label"></label>
+        <textarea asp-for="History" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Фото</label>
+        <input type="file" name="photo" class="form-control" accept="image/*" />
+    </div>
+    <div class="mb-2">
+        <label asp-for="OpeningHours" class="form-label">Часы работы</label>
+        <input asp-for="OpeningHours" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VisitCost" class="form-label">Стоимость (пусто = бесплатно)</label>
+        <input asp-for="VisitCost" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-controller="Cities" asp-action="Details" asp-route-id="@Model.CityId" class="btn btn-link">Отмена</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

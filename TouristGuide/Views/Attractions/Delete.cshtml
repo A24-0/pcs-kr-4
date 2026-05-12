@@ -1,0 +1,13 @@
+@model TouristGuide.Models.Attraction
+@{
+    ViewData["Title"] = "Удаление";
+}
+
+<h1>Удалить достопримечательность?</h1>
+<p>@Model.Name</p>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Отмена</a>
+</form>

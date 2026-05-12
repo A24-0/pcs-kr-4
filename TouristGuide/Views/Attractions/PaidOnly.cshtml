@@ -1,0 +1,19 @@
+@model IEnumerable<TouristGuide.Models.Attraction>
+@{
+    ViewData["Title"] = "Платные достопримечательности";
+}
+
+<h1>Платные достопримечательности</h1>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Название</th><th>Город</th><th>Цена</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td><a asp-action="Details" asp-route-id="@a.Id">@a.Name</a></td>
+            <td><a asp-controller="Cities" asp-action="Details" asp-route-id="@a.CityId">@a.City.Name</a></td>
+            <td>@a.VisitCost!.Value.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>

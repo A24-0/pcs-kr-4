@@ -1,0 +1,67 @@
+@model IEnumerable<ProductionSystem.Models.WorkOrder>
+@{
+    ViewData["Title"] = "Заказы";
+    string RowClass(string s) => s switch
+    {
+        "Completed" => "table-success",
+        "Cancelled" => "table-secondary",
+        "InProgress" => "table-primary",
+        "Pending" => "table-warning",
+        _ => ""
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Производственные заказы</h1>
+    <a class="btn btn-success" asp-action="Create">Новый заказ</a>
+</div>
+
+<table class="table table-bordered">
+    <thead><tr><th>#</th><th>Продукт</th><th>Кол-во</th><th>Статус</th><th>Срок</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var o in Model)
+    {
+        <tr class="@RowClass(o.Status)">
+            <td>@o.Id</td>
+            <td>@o.Product.Name</td>
+            <td>@o.Quantity</td>
+            <td>@o.Status (@o.ProgressPercent%)</td>
+            <td>@o.EstimatedEndDate.ToLocalTime().ToString("g")</td>
+            <td style="white-space:nowrap">
+                <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@o.Id">Подробнее</a>
+                @if (o.Status == "Pending")
+                {
+                    <form asp-action="Start" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@o.Id" />
+                        <button type="submit" class="btn btn-sm btn-primary">В производство</button>
+                    </form>
+                }
+                @if (o.Status == "InProgress")
+                {
+                    <form asp-action="Complete" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@o.Id" />
+                        <button type="submit" class="btn btn-sm btn-success">Завершить</button>
+                    </form>
+                }
+                @if (o.Status is "Pending" or "InProgress")
+                {
+                    <form asp-action="Cancel" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@o.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Отменить</button>
+                    </form>
+                }
+                <form asp-action="Reschedule" method="post" class="d-inline-flex gap-1 align-items-center">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@o.Id" />
+                    <input type="datetime-local" name="newEnd" class="form-control form-control-sm" style="width:11rem"
+                           value="@o.EstimatedEndDate.ToString("yyyy-MM-ddTHH:mm")" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Срок</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,42 @@
+@model ProductionSystem.Models.WorkOrder
+@{
+    ViewData["Title"] = "Заказ " + Model.Id;
+}
+
+<h1>Заказ №@Model.Id</h1>
+<dl class="row">
+    <dt class="col-sm-3">Продукт</dt><dd class="col-sm-9">@Model.Product.Name</dd>
+    <dt class="col-sm-3">Количество</dt><dd class="col-sm-9">@Model.Quantity</dd>
+    <dt class="col-sm-3">Статус</dt><dd class="col-sm-9">@Model.Status (@Model.ProgressPercent%)</dd>
+    <dt class="col-sm-3">Начало</dt><dd class="col-sm-9">@Model.StartDate.ToLocalTime().ToString("g")</dd>
+    <dt class="col-sm-3">Плановое окончание</dt><dd class="col-sm-9">@Model.EstimatedEndDate.ToLocalTime().ToString("g")</dd>
+    <dt class="col-sm-3">Линия</dt><dd class="col-sm-9">@(Model.ProductionLine?.Name ?? "—")</dd>
+</dl>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    @if (Model.Status == "Pending")
+    {
+        <form asp-action="Start" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-primary">В производство</button>
+        </form>
+    }
+    @if (Model.Status == "InProgress")
+    {
+        <form asp-action="Complete" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = Model.Id })" />
+            <button type="submit" class="btn btn-success">Завершить</button>
+        </form>
+    }
+    @if (Model.Status is "Pending" or "InProgress")
+    {
+        <form asp-action="Cancel" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-outline-danger">Отменить</button>
+        </form>
+    }
+</div>
+<p><a asp-action="Index">← К списку</a></p>

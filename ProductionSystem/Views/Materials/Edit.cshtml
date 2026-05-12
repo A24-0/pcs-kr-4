@@ -1,0 +1,14 @@
+@model ProductionSystem.Models.Material
+@{ ViewData["Title"] = "Редактирование материала"; }
+<h1>Редактирование</h1>
+<form asp-action="Edit" method="post" class="mt-3" style="max-width:480px">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-2"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /></div>
+    <div class="mb-2"><label asp-for="Quantity" class="form-label"></label><input asp-for="Quantity" class="form-control" /></div>
+    <div class="mb-2"><label asp-for="UnitOfMeasure" class="form-label"></label><input asp-for="UnitOfMeasure" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="MinimalStock" class="form-label"></label><input asp-for="MinimalStock" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-link">Отмена</a>
+</form>
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

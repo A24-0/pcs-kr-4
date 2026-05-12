@@ -1,0 +1,11 @@
+@model TouristGuide.Models.City
+@{
+    ViewData["Title"] = "Удаление";
+}
+
+<h1>Удалить город?</h1>
+<p>@Model.Name (@Model.Region)</p>
+<form asp-action="Delete" method="post" asp-route-id="@Model.Id">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Отмена</a>
+</form>

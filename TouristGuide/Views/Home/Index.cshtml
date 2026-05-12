@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-5">Туристический путеводитель</h1>
+    <a class="btn btn-primary btn-lg me-1" asp-controller="Cities" asp-action="Index">Города</a>
+    <a class="btn btn-outline-secondary btn-lg me-1" asp-controller="Cities" asp-action="Stats">Статистика</a>
+    <a class="btn btn-outline-info btn-lg" asp-controller="Attractions" asp-action="Random">Случайное место</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Города</h5>
+                <a asp-controller="Cities" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Платный вход</h5>
+                <a asp-controller="Attractions" asp-action="PaidOnly" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>

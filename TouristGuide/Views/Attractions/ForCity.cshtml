@@ -1,0 +1,15 @@
+@model IEnumerable<TouristGuide.Models.Attraction>
+@{
+    ViewData["Title"] = "Достопримечательности: " + ViewBag.CityName;
+    var cityId = (int)ViewBag.CityId;
+}
+
+<h1>@ViewBag.CityName</h1>
+<a class="btn btn-success mb-3" asp-action="Create" asp-route-cityId="@cityId">Добавить</a>
+<div class="list-group">
+@foreach (var a in Model)
+{
+    <a class="list-group-item list-group-item-action" asp-action="Details" asp-route-id="@a.Id">@a.Name</a>
+}
+</div>
+<p class="mt-3"><a asp-controller="Cities" asp-action="Details" asp-route-id="@cityId">← К городу</a></p>
